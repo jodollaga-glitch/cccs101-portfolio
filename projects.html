@@ -1,208 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CCCS 101 web e-portfolio of John Re T. Dollaga">
-    <title>Projects | CCCS 101 Student Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | CCCS 101 Student Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
-        <div class="logo"><a href="index.html">CCCS 101 Portfolio</a></div>
-        <nav class="main-nav" aria-label="Main Navigation">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
-                <li><a href="domains.html">Domains</a></li>
-                <li><a href="reflections.html">Reflections</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-        <div class="els" role="group" aria-label="Choose an element theme"><button type="button" data-el="anemo" style="--c:#5fd4b3" aria-label="Anemo theme" aria-pressed="false"></button><button type="button" data-el="geo" style="--c:#e0b24f" aria-label="Geo theme" aria-pressed="false"></button><button type="button" data-el="electro" style="--c:#b07cf0" aria-label="Electro theme" aria-pressed="false"></button><button type="button" data-el="dendro" style="--c:#9bd24a" aria-label="Dendro theme" aria-pressed="false"></button><button type="button" data-el="hydro" style="--c:#4aa8f0" aria-label="Hydro theme" aria-pressed="false"></button><button type="button" data-el="pyro" style="--c:#f0663a" aria-label="Pyro theme" aria-pressed="false"></button><button type="button" data-el="cryo" style="--c:#9fe3f0" aria-label="Cryo theme" aria-pressed="false"></button></div>
-    </header>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <main id="main-content" class="container">
-        <h1>Laboratory Projects</h1>
-        <p class="page-intro">Selected artifacts from CCCS 101: Introduction to Computing.</p>
+  <header class="site-header">
+    <div class="logo"><a href="index.html">CCCS 101 Portfolio</a></div>
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
+        <li><a href="reflections.html">Reflections</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-        <section id="computational-thinking">
-            <h2>Computational Thinking</h2>
-            <div class="cards-grid">
+  <main id="main" class="container">
+    <h1>Laboratory Projects</h1>
+    <p class="page-intro">Selected artifacts from CCCS 101: Introduction to Computing, grouped by learning area.</p>
 
-                <article class="card">
-                    <h3>Water Billing Computation</h3>
-                    <p class="artifact-meta">Problem Set 1 | Flowchart | Skills: selection, decomposition</p>
-                    <figure>
-                        <img src="assets/images/water-bill-flowchart.webp"
-                             alt="Flowchart that reads water consumption and senior status, computes tier 1, tier 2 and tier 3 charges with decisions at 10, 20 and 35 cubic meters, adds the base fee, applies a 5 percent senior discount, adds the 35 peso supercharge, and prints the final bill"
-                             width="1000" height="1771">
-                        <figcaption>Water bill flowchart with three consumption tiers.</figcaption>
-                    </figure>
-                    <p><strong>Decomposition:</strong> identify the consumption and senior status, compute the charge for each tier, add the base fee, then display the bill.</p>
-                    <p><strong>What I did:</strong> I broke a tiered water bill into steps and drew it as a flowchart, with a senior citizen discount and a fixed supercharge.</p>
-                    <p><strong>What I learned:</strong> Tiers only charge the cubic meters inside each range, so I had to subtract the previous limit before multiplying by the rate. The order also matters: the senior discount comes off the subtotal first, and the supercharge is added after.</p>
-                </article>
+    <section id="computational-thinking" aria-labelledby="ct-title">
+      <h2 id="ct-title">Computational Thinking</h2>
+      <div class="cards-grid">
 
-                <article class="card">
-                    <h3>Water Billing Pseudocode</h3>
-                    <p class="artifact-meta">Problem Set 1 | Pseudocode | Skills: selection, abstraction</p>
-<pre><code>START
-Base_fee = 120.00
-Supercharge = 35.00
-Senior_Discount_Rate = 0.05
-Tier1_rate = 18.50
-Tier2_rate = 24.00
-Tier3_rate = 32.00
-INPUT consumption, is_senior
-tier1_charge = 0.00
-tier2_charge = 0.00
-tier3_charge = 0.00
-IF consumption &gt; 35 THEN
-    tier3_charge = (consumption - 35) * Tier3_rate
-    tier2_charge = (35 - 20) * Tier2_rate
-    tier1_charge = (20 - 10) * Tier1_rate
-ELSE IF consumption &gt; 20 THEN
-    tier2_charge = (consumption - 20) * Tier2_rate
-    tier1_charge = (20 - 10) * Tier1_rate
-ELSE IF consumption &gt; 10 THEN
-    tier1_charge = (consumption - 10) * Tier1_rate
-END IF
-subtotal = Base_fee + tier1_charge + tier2_charge + tier3_charge
-IF is_senior == TRUE THEN
-    discount = subtotal * Senior_Discount_Rate
-ELSE
-    discount = 0.00
-END IF
-final_bill = (subtotal - discount) + Supercharge
-OUTPUT final_bill
-END</code></pre>
-                    <p><strong>Abstraction:</strong> the inputs are consumption and senior status, the in-between values are the tier charges, subtotal and discount, and the output is the final bill.</p>
-                    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bill-cap"><table><caption id="bill-cap">Test cases worked from the pseudocode</caption><thead><tr><th scope="col">Consumption</th><th scope="col">Senior</th><th scope="col">Subtotal</th><th scope="col">Discount</th><th scope="col">Final bill</th></tr></thead><tbody><tr><td>8 m&sup3;</td><td>No</td><td>&#8369;120.00</td><td>&#8369;0.00</td><td>&#8369;155.00</td></tr><tr><td>28 m&sup3;</td><td>Yes</td><td>&#8369;497.00</td><td>&#8369;24.85</td><td>&#8369;507.15</td></tr><tr><td>42 m&sup3;</td><td>No</td><td>&#8369;889.00</td><td>&#8369;0.00</td><td>&#8369;924.00</td></tr></tbody></table></div>
-                    <p><strong>What I did:</strong> I wrote the same water bill logic as standard pseudocode with named constants for every rate.</p>
-                    <p><strong>What I learned:</strong> Naming every rate as a constant at the top makes the logic easy to read, and a rate change needs only one edit. I also saw that each decision in the flowchart becomes one IF or ELSE IF line.</p>
-                </article>
+        <article class="card">
+          <h3>Flood Alert Flowchart</h3>
+          <p class="artifact-meta">Laboratory Exercise | Flowchart | Skills: sequence, selection</p>
+          <figure>
+            <img src="assets/images/flood-alert-flowchart.webp" width="800" height="450"
+                 alt="Flowchart that starts, inputs the river level, checks whether the level is above the warning threshold, displays an alert if it is, and ends" />
+            <figcaption>Flood alert flowchart drawn with ISO symbols.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I drew a flowchart for a system that compares a river level with a warning threshold and decides whether to send an alert.</p>
+          <p><strong>What I learned:</strong> The decision diamond has to be checked before the alert step, or the output can be sent at the wrong time.</p>
+        </article>
 
-                <article class="card">
-                    <h3>Latin Honors Classifier</h3>
-                    <p class="artifact-meta">Problem Set 2 | Flowchart | Skills: nested selection</p>
-                    <figure>
-                        <img src="assets/images/latin-honors-flowchart.webp"
-                             alt="Flowchart that reads a student's GWA, failing grade count and violation status, disqualifies students with a GWA above 3.00 or any failing grade, then assigns Summa Cum Laude, Magna Cum Laude, Cum Laude, Academic Distinction or Regular Graduation by GWA range"
-                             width="1000" height="1480">
-                        <figcaption>Academic standing flowchart with disqualifying conditions checked first.</figcaption>
-                    </figure>
-                    <p><strong>Pattern:</strong> nested conditions, with the disqualifying conditions checked before the GWA is classified.</p>
-                    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="honors-cap"><table><caption id="honors-cap">Test cases for the honors classifier</caption><thead><tr><th scope="col">GWA</th><th scope="col">Failing grades</th><th scope="col">Violation</th><th scope="col">Standing</th></tr></thead><tbody><tr><td>1.00</td><td>0</td><td>No</td><td>Summa Cum Laude</td></tr><tr><td>1.21</td><td>0</td><td>No</td><td>Magna Cum Laude</td></tr><tr><td>1.46</td><td>0</td><td>No</td><td>Cum Laude</td></tr><tr><td>1.76</td><td>0</td><td>No</td><td>Academic Distinction</td></tr><tr><td>2.01</td><td>0</td><td>No</td><td>Regular Graduation</td></tr><tr><td>1.46</td><td>0</td><td>Yes</td><td>Regular Graduation</td></tr><tr><td>3.10</td><td>0</td><td>Yes</td><td>Disqualified</td></tr></tbody></table></div>
-                    <p><strong>What I did:</strong> I designed nested conditions that check disqualifying rules before sorting a GWA into honors ranges.</p>
-                    <p><strong>What I learned:</strong> The order of the rules changes the result. Checking the disqualifying conditions first (a GWA above 3.00 or any failing grade) stops a student from getting an honor they are not eligible for, even if the GWA looks high.</p>
-                </article>
+        <article class="card">
+          <h3>Latin Honors Flowchart</h3>
+          <p class="artifact-meta">Laboratory Exercise | Flowchart | Skills: selection, input and output</p>
+          <figure>
+            <img src="assets/images/latin-honors-flowchart.webp" width="800" height="450"
+                 alt="Flowchart that starts, inputs the general weighted average, checks the grade ranges in order, displays cum laude, magna cum laude, or summa cum laude, and ends" />
+            <figcaption>Latin honors flowchart with nested decision symbols.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I mapped the grade ranges for Latin honors into a flowchart with nested decisions.</p>
+          <p><strong>What I learned:</strong> The ranges must be checked from highest to lowest, or a student could receive the wrong honor.</p>
+        </article>
 
-                <article class="card">
-                    <h3>Bicol River Flood Alert System</h3>
-                    <p class="artifact-meta">Problem Set 3 | Flowchart | Skills: repetition, selection, accumulators</p>
-                    <figure>
-                        <img src="assets/images/flood-alert-flowchart.webp"
-                             alt="Flowchart of a loop that reads 12 hourly water levels, tracks the peak and the total, chooses green, yellow, orange or red status by thresholds at 5, 7 and 9 meters, counts critical hours, then displays the peak, average and critical hours"
-                             width="1000" height="1497">
-                        <figcaption>Flood alert flowchart using a 12-hour loop.</figcaption>
-                    </figure>
-                    <p><strong>Decomposition:</strong> a 12-hour sensor loop, threshold checks that set the alert level, and a summary of the peak, average and critical hours. <strong>Pattern:</strong> sequential readings, exclusive ranges and running totals.</p>
-                    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="flood-cap"><table><caption id="flood-cap">Trace of six sample hourly readings</caption><thead><tr><th scope="col">Hour</th><th scope="col">Water level (m)</th><th scope="col">Previous (m)</th><th scope="col">Rise rate</th><th scope="col">Peak</th><th scope="col">Total</th><th scope="col">Critical hours</th><th scope="col">Status and action</th></tr></thead><tbody><tr><td>1</td><td>4.2</td><td>none</td><td>0.0</td><td>4.2</td><td>4.2</td><td>0</td><td>Normal (green)</td></tr><tr><td>2</td><td>5.3</td><td>4.2</td><td>+1.10</td><td>5.3</td><td>9.5</td><td>0</td><td>Alert (yellow), log rise rate</td></tr><tr><td>3</td><td>6.8</td><td>5.3</td><td>+1.50</td><td>6.8</td><td>16.3</td><td>0</td><td>Alert (yellow), log rise rate</td></tr><tr><td>4</td><td>7.5</td><td>6.8</td><td>n/a</td><td>7.5</td><td>23.8</td><td>0</td><td>Pre-evacuation (orange), pulsed siren</td></tr><tr><td>5</td><td>9.1</td><td>7.5</td><td>n/a</td><td>9.1</td><td>32.9</td><td>1</td><td>Critical (red), continuous siren and SMS</td></tr><tr><td>6</td><td>8.4</td><td>9.1</td><td>n/a</td><td>9.1</td><td>41.3</td><td>1</td><td>Pre-evacuation (orange), pulsed siren</td></tr></tbody></table></div>
-                    <p><strong>What I did:</strong> I modeled a river sensor that checks each hourly reading against warning thresholds and summarizes 12 hours of data.</p>
-                    <p><strong>What I learned:</strong> A loop with accumulators can summarize many readings with only a few variables. Updating the peak, the running total and the critical-hour count on each pass let me show the peak, average and critical hours after one 12-hour loop.</p>
-                </article>
+        <article class="card">
+          <h3>Water Bill Flowchart</h3>
+          <p class="artifact-meta">Laboratory Exercise | Flowchart | Skills: input, computation, output</p>
+          <figure>
+            <img src="assets/images/water-bill-flowchart.webp" width="800" height="450"
+                 alt="Flowchart that starts, inputs the consumption in cubic meters, computes the bill from the rate, displays the total amount due, and ends" />
+            <figcaption>Water bill flowchart showing input, computation, and output.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I designed a flowchart that calculates a water bill from the amount of water used.</p>
+          <p><strong>What I learned:</strong> Each computed value must be stored before it is used in the next step, so the order of the steps matters.</p>
+        </article>
 
-            </div>
-        </section>
+      </div>
+    </section>
+  </main>
 
-        <section id="foundations">
-            <h2>Foundations of Computing</h2>
-            <div class="cards-grid">
-                <article class="card">
-                    <h3>Generations of Computers</h3>
-                    <p class="artifact-meta">Learning Task 1 | Hardware history | Skills: classification, research</p>
-                    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="gen-cap"><table><caption id="gen-cap">Five generations of computers</caption><thead><tr><th scope="col">Generation</th><th scope="col">Core technology</th><th scope="col">Storage and I/O</th><th scope="col">Representative systems</th></tr></thead><tbody><tr><td>1st (1940s&ndash;1950s)</td><td>Vacuum tubes</td><td>Magnetic drums, punch cards</td><td>ENIAC, UNIVAC I</td></tr><tr><td>2nd (1950s&ndash;1960s)</td><td>Transistors</td><td>Magnetic core memory, tape</td><td>IBM 1401, IBM 7094</td></tr><tr><td>3rd (1960s&ndash;1970s)</td><td>Integrated circuits</td><td>Magnetic disks, monitors and keyboards</td><td>IBM System/360</td></tr><tr><td>4th (1970s&ndash;present)</td><td>Microprocessors</td><td>Semiconductor memory, HDDs and SSDs</td><td>IBM PC, Apple II</td></tr><tr><td>5th (present and beyond)</td><td>Artificial intelligence</td><td>Cloud, quantum and neural processing units</td><td>Modern AI systems, quantum computers</td></tr></tbody></table></div>
-                    <p><strong>What I did:</strong> I matched each generation to its core technology, storage medium and a defining system, then answered a short question on Moore's Law.</p>
-                    <p><strong>What I learned:</strong> VLSI and ULSI put millions to billions of components on one chip, which made powerful computers small enough to become smartphones and wearable devices.</p>
-                </article>
-                <article class="card">
-                    <h3>Computing Disciplines and My Path</h3>
-                    <p class="artifact-meta">Learning Task 1 | ACM/IEEE disciplines | Skills: analysis, synthesis</p>
-                    <p><strong>What I did:</strong> I placed Computer Engineering, Computer Science, Software Engineering, Information Technology and Information Systems on a hardware-to-software and theory-to-practice map, matched workplace scenarios to a discipline, and wrote about my own career path.</p>
-                    <p><strong>What I learned:</strong> The transistor replaced hot, fragile vacuum tubes with a small on-off switch that can work millions of times. That made room-sized computers shrink into the PCs and phones I use today, so it is the invention that made my own field possible.</p>
-                </article>
-            </div>
-        </section>
+  <footer class="site-footer">
+    <p>&copy; 2026 John Re T. Dollaga, BSCS 1-B</p>
+  </footer>
 
-        <section id="systems-cli">
-            <h2>Systems and Command Line</h2>
-            <div class="cards-grid">
-                <article class="card">
-                    <h3>Number System Conversions</h3>
-                    <p class="artifact-meta">Systems | Binary, decimal, hexadecimal | Skills: place value, conversion</p>
-                    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="conv-caption">
-                        <table>
-                            <caption id="conv-caption">Decimal, binary and hexadecimal equivalents</caption>
-                            <thead><tr><th scope="col">Decimal</th><th scope="col">Binary</th><th scope="col">Hexadecimal</th></tr></thead>
-                            <tbody>
-                                <tr><td>10</td><td>1010</td><td>A</td></tr>
-                                <tr><td>45</td><td>101101</td><td>2D</td></tr>
-                                <tr><td>100</td><td>1100100</td><td>64</td></tr>
-                                <tr><td>255</td><td>11111111</td><td>FF</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p><strong>What I did:</strong> I converted decimal numbers to binary by dividing by 2 repeatedly, then grouped the bits in fours to get hexadecimal.</p>
-                    <p><strong>What I learned:</strong> Each hexadecimal digit equals exactly four bits, so converting between binary and hexadecimal only needs grouping, not arithmetic.</p>
-                </article>
-                <article class="card">
-                    <h3>Command-Line Basics</h3>
-                    <p class="artifact-meta">Systems | Command line | Skills: navigation, file management</p>
-                    <pre><code>pwd                       # show the current folder
-ls                        # list files
-mkdir cccs101             # create a folder
-cd cccs101                # enter the folder
-touch notes.txt           # create an empty file
-cp notes.txt backup.txt   # copy a file
-rm backup.txt             # delete a file</code></pre>
-                    <p><strong>What I did:</strong> I practiced moving between folders and managing files by typing commands instead of using the mouse.</p>
-                    <p><strong>What I learned:</strong> Commands such as rm have no recycle bin, so I check the file name carefully before I press Enter.</p>
-                </article>
-            </div>
-        </section>
-
-        <section id="networking-security">
-            <h2>Networking and Security</h2>
-            <div class="cards-grid">
-                <article class="card">
-                    <h3>Network Path of a Web Request</h3>
-                    <p class="artifact-meta">Networking | Diagram | Skills: abstraction, systems thinking</p>
-                    <ol><li>My laptop sends the request over Wi-Fi to the router.</li><li>The router forwards it to the internet service provider.</li><li>A DNS server turns the website name into an IP address.</li><li>The request reaches the web server, which sends the page back along the same path.</li></ol>
-                    <p><strong>What I did:</strong> I traced the steps a web page request takes from my device to the server and back.</p>
-                    <p><strong>What I learned:</strong> A web page does not come from one place. Many devices pass it along, so a weak step, such as an open public Wi-Fi network, can expose my data.</p>
-                </article>
-                <article class="card">
-                    <h3>Safe Computing Checklist</h3>
-                    <p class="artifact-meta">Security | Checklist | Skills: risk awareness</p>
-                    <ul><li>Use a long, unique password for each account.</li><li>Turn on two-factor authentication.</li><li>Install system and app updates.</li><li>Check the sender and the link before clicking.</li><li>Avoid logging in on public Wi-Fi.</li><li>Back up important files.</li></ul>
-                    <p><strong>What I did:</strong> I listed habits that reduce the most common risks to my accounts and files.</p>
-                    <p><strong>What I learned:</strong> Most attacks depend on people being rushed or careless, so small daily habits protect me more than any single tool.</p>
-                </article>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <p>&copy; 2026 John Re T. Dollaga | Camarines Sur Polytechnic Colleges</p>
-        <p>Built with semantic HTML5 and CSS.</p>
-        <p>Genshin Impact is &copy; HoYoverse. Fan-made, non-commercial school project; no game art is used.</p>
-    </footer>
-    <script src="assets/js/main.js"></script>
 </body>
 </html>

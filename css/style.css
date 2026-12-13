@@ -1,56 +1,518 @@
-:root{--bg:#12172b;--bg2:#1c2444;--ink:#f3ead2;--mute:#b9b6c9;--gold:#e0b24f;--el:#5fd4b3;--r:6px}
-[data-el=geo]{--el:#e0b24f}[data-el=electro]{--el:#b07cf0}[data-el=dendro]{--el:#9bd24a}
-[data-el=hydro]{--el:#4aa8f0}[data-el=pyro]{--el:#f0663a}[data-el=cryo]{--el:#9fe3f0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:1rem/1.65 "Nunito",system-ui,sans-serif;color:var(--ink);min-height:100vh;
-background:radial-gradient(1.5px 1.5px at 20% 30%,#fff8 50%,#0000),radial-gradient(1px 1px at 70% 20%,#fff8 50%,#0000),
-radial-gradient(1.5px 1.5px at 85% 70%,#fff6 50%,#0000),radial-gradient(1px 1px at 35% 80%,#fff6 50%,#0000),
-radial-gradient(ellipse at 50% -10%,var(--bg2),var(--bg) 70%);background-size:260px 260px,340px 340px,420px 420px,300px 300px,100% 100%;background-attachment:fixed}
-h1,h2,h3{font-family:"Cinzel",Georgia,serif;line-height:1.2;margin:0 0 .6rem}
-h1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:1.6rem;color:var(--gold);margin-top:2rem}h3{font-size:1.15rem}
-a{color:var(--el)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.skip-link{position:absolute;left:-999px}.skip-link:focus{left:8px;top:8px;background:var(--gold);color:#000;padding:.5rem 1rem;z-index:99}
-.site-header{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;padding:.9rem 5vw;border-bottom:1px solid #e0b24f55;background:#12172bd9;position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
-.logo a{font:700 1.05rem "Cinzel",serif;color:var(--gold);text-decoration:none}
-.nav-links{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;list-style:none;margin:0;padding:0}
-.nav-links a{color:var(--ink);text-decoration:none;padding:.3rem 0;border-bottom:2px solid #0000}
-.nav-links a:hover,.nav-links a.active{border-color:var(--el)}
-.els{display:flex;gap:.4rem}.els button{width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid #fff6;background:var(--c);cursor:pointer;padding:0}
-.els button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 12px var(--c)}
-.container{max-width:62rem;margin:0 auto;padding:3rem 5vw}
-.page-intro{color:var(--mute);max-width:40rem}
-.hero{position:relative;isolation:isolate;padding:3rem 0 1rem}
-.hero:before{content:"";position:absolute;inset:-4rem -10% auto auto;width:26rem;height:26rem;max-width:80vw;background:radial-gradient(circle,var(--el),#0000 65%);opacity:.22;animation:drift 14s ease-in-out infinite alternate;z-index:-1}
-@keyframes drift{to{transform:translate(-6rem,3rem) scale(1.2)}}
-.button{display:inline-block;padding:.65rem 1.3rem;border:1px solid var(--gold);border-radius:var(--r);color:var(--ink);text-decoration:none;background:#e0b24f22;font:inherit;cursor:pointer;transition:background .2s}
-.button:hover{background:var(--gold);color:#12172b}
-.cards-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));margin:1.2rem 0}
-.card,.reflection,.quick-facts{padding:1.2rem 1.3rem;background:#1c2444cc;border:1px solid #e0b24f55;border-left:4px solid var(--el);border-radius:var(--r)}
-.card p,.reflection p{margin:.4rem 0}.artifact-meta{color:var(--mute);font-size:.9rem}
-.about-layout{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));align-items:start}
-.quick-facts h2{margin-top:0;font-size:1.2rem}.quick-facts ul,.source-list{padding-left:1.1rem;margin:0}
-figure{margin:1rem 0}.card figure img{max-width:100%;height:auto;background:#fff;border-radius:var(--r)}figcaption{color:var(--mute);font-size:.85rem}
-pre{overflow-x:auto;background:#0a0e1c;border:1px solid #e0b24f33;border-radius:var(--r);padding:1rem;font-size:.85rem}
-.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}caption{text-align:left;color:var(--mute);padding-bottom:.4rem}
-th,td{border:1px solid #e0b24f44;padding:.6rem;text-align:left;vertical-align:top}thead th{background:#e0b24f22;color:var(--gold)}
-.contact-form{max-width:32rem}.field{margin-bottom:1rem}.field label{display:block;margin-bottom:.3rem;color:var(--gold)}
-.field input,.field textarea{width:100%;padding:.6rem;font:inherit;color:var(--ink);background:#0a0e1c;border:1px solid #e0b24f88;border-radius:var(--r)}
-.note{color:var(--mute);font-size:.9rem}
-.site-footer{padding:2rem 5vw;text-align:center;color:var(--mute);font-size:.85rem;border-top:1px solid #e0b24f33}.site-footer p{margin:.2rem 0}
-#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:#070a16;overflow:hidden;animation:out .8s 5s forwards}
-.meteor{position:absolute;top:-10%;left:-10%;width:180px;height:4px;border-radius:4px;background:linear-gradient(90deg,#0000,var(--gold));box-shadow:0 0 18px var(--gold);transform:rotate(35deg);animation:fall 1.5s cubic-bezier(.5,0,.9,.6) forwards}
-@keyframes fall{to{left:50%;top:50%}}
-.burst{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 80px 40px var(--gold);opacity:0;animation:boom 1.6s 1.4s ease-out forwards}
-@keyframes boom{20%{opacity:1}to{transform:scale(40);opacity:0}}
-.wish{position:relative;margin:0;text-align:center;opacity:0;animation:in 1s 2.8s forwards}
-.wish{font:700 clamp(1.4rem,5.5vw,2.4rem) "Cinzel",serif;color:var(--gold);text-shadow:0 0 20px var(--gold)}
-@keyframes in{to{opacity:1}}@keyframes out{to{opacity:0;visibility:hidden}}
-#skip{position:absolute;right:1rem;top:1rem;width:2.4rem;height:2.4rem;background:none;border:1px solid #fff6;color:var(--ink);padding:.4rem .9rem;border-radius:var(--r);cursor:pointer;font:inherit}
-@media(prefers-reduced-motion:reduce){#intro{display:none}.hero:before{animation:none}html{scroll-behavior:auto}}
-.hero-fig{width:min(72vw,300px);height:auto;opacity:0;animation:up 1.2s 1.6s forwards}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.cape,.scarf{transform-origin:140px 188px;animation:sway 2.6s ease-in-out infinite alternate}.scarf{animation-duration:1.8s}
-@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(6deg)}}
-.glint{transform-origin:192px 62px;animation:glint 1.6s ease-in-out infinite}
-@keyframes glint{0%,100%{transform:scale(.4);opacity:.4}50%{transform:scale(1.3);opacity:1}}
-.sp{opacity:0;animation:float 3s linear infinite}@keyframes float{30%{opacity:1}to{transform:translateY(-70px);opacity:0}}
+/* ==========================================================================
+   Arcane theme for CCCS 101 e-portfolio
+   Structure: 0 Tokens, 1 Base, 2 Skip link and focus, 3 Header, 4 Layout,
+   5 Hero, 6 Section titles, 7 Cards, 8 Buttons, 9 About, 10 Artifacts,
+   11 Code and tables, 12 Forms, 13 Footer, 14 Animations, 15 Responsive
+   ========================================================================== */
+
+/* 0. Design tokens: change a value here and the whole site updates */
+:root {
+  --bg: #12172b;
+  --bg-2: #1c2444;
+  --ink: #f3ead2;
+  --mute: #b9b6c9;
+  --gold: #e0b24f;
+  --accent: #5fd4b3;
+  --radius: 6px;
+}
+
+/* 1. Base */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% -10%, var(--bg-2), var(--bg) 70%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: "Cinzel", Georgia, serif;
+  line-height: 1.2;
+  margin: 0 0 0.6rem;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+h2 { font-size: 1.6rem; color: var(--gold); margin-top: 2rem; }
+h3 { font-size: 1.15rem; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* 2. Skip link: hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 99;
+  padding: 0.5rem 1rem;
+  background: var(--gold);
+  color: #000;
+}
+
+/* 3. Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.table-wrap:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 4. Header and navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 5vw;
+  background: rgba(18, 23, 43, 0.85);
+  border-bottom: 1px solid rgba(224, 178, 79, 0.33);
+  backdrop-filter: blur(6px);
+}
+
+.logo a {
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  padding: 0.3rem 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+}
+
+/* 5. Layout */
+.container {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 3rem 5vw;
+  flex: 1;
+  width: 100%;
+}
+
+/* 6. Hero */
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  padding: 3rem 0 1rem;
+  margin-bottom: 1rem;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: -4rem -10% auto auto;
+  width: 26rem;
+  height: 26rem;
+  max-width: 80vw;
+  background: radial-gradient(circle, var(--accent), transparent 65%);
+  opacity: 0.22;
+  z-index: -1;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.hero-section h1 {
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.hero-content p {
+  color: var(--mute);
+  margin-bottom: 1.25rem;
+}
+
+/* 7. Section titles */
+.section-title {
+  margin-top: 2rem;
+}
+
+/* 8. Cards */
+.cards-grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  margin: 1.2rem 0;
+}
+
+.card,
+.reflection,
+.quick-facts {
+  padding: 1.2rem 1.3rem;
+  background: rgba(28, 36, 68, 0.8);
+  border: 1px solid rgba(224, 178, 79, 0.33);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(95, 212, 179, 0.18);
+}
+
+.card h3 {
+  margin-bottom: 0.4rem;
+}
+
+.card p,
+.reflection p {
+  margin: 0.4rem 0;
+  color: var(--mute);
+}
+
+/* 9. Buttons */
+.button,
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.3rem;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: rgba(224, 178, 79, 0.13);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.button:hover,
+.btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* 10. About page */
+.about-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  align-items: start;
+}
+
+.quick-facts h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.source-list {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+
+/* 11. Artifacts and figures */
+.artifact-meta {
+  font-size: 0.9rem;
+  color: var(--mute);
+}
+
+figure {
+  margin: 1rem 0;
+}
+
+.card figure img {
+  background: #fff;
+}
+
+figcaption {
+  font-size: 0.85rem;
+  color: var(--mute);
+}
+
+/* 12. Code and tables */
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+  font-size: 0.85rem;
+  background: #0a0e1c;
+  border: 1px solid rgba(224, 178, 79, 0.2);
+  border-radius: var(--radius);
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  padding-bottom: 0.4rem;
+  color: var(--mute);
+}
+
+th,
+td {
+  padding: 0.6rem;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid rgba(224, 178, 79, 0.27);
+}
+
+thead th {
+  background: rgba(224, 178, 79, 0.13);
+  color: var(--gold);
+}
+
+/* 13. Contact form */
+form {
+  max-width: 32rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+  color: var(--ink);
+  background: #0a0e1c;
+  border: 1px solid rgba(224, 178, 79, 0.53);
+  border-radius: var(--radius);
+}
+
+form p {
+  margin-bottom: 1rem;
+}
+
+/* 14. Footer */
+.site-footer {
+  margin-top: auto;
+  padding: 2rem 5vw;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--mute);
+  border-top: 1px solid rgba(224, 178, 79, 0.2);
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+/* 15. Animations: entrance effects and a slow background drift */
+@keyframes drift {
+  to { transform: translate(-6rem, 3rem) scale(1.2); }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-section h1,
+.hero-content p,
+.section-title,
+.card,
+.about-layout > * {
+  animation: fade-up 0.6s ease-out backwards;
+}
+
+.hero-content p:nth-child(2) { animation-delay: 0.1s; }
+.hero-content p:nth-child(3) { animation-delay: 0.2s; }
+.cards-grid .card:nth-child(2) { animation-delay: 0.1s; }
+.cards-grid .card:nth-child(3) { animation-delay: 0.2s; }
+
+/* 16. Reduced motion: visitors who turn off animations see the page immediately */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}
+
+/* 17. Responsive */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 0.8rem 1rem;
+  }
+
+  .container {
+    padding: 2rem 1rem;
+  }
+}
+
+/* 18. Intro overlay: full screen, image background, fades out after about 4 seconds */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background:
+    linear-gradient(rgba(7, 10, 22, 0.55), rgba(7, 10, 22, 0.85)),
+    url("../assets/images/intro-art.webp.webp") center / cover no-repeat #070a16;
+  overflow: hidden;
+  animation: intro-out 0.6s 3.4s forwards;
+}
+
+.meteor {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 180px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+  box-shadow: 0 0 18px var(--gold);
+  transform: rotate(35deg);
+  animation: meteor-fall 1.2s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+}
+
+@keyframes meteor-fall {
+  to { left: 50%; top: 50%; }
+}
+
+.burst {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 80px 40px var(--gold);
+  opacity: 0;
+  animation: burst 1.4s 1.2s ease-out forwards;
+}
+
+@keyframes burst {
+  20% { opacity: 1; }
+  to  { transform: scale(40); opacity: 0; }
+}
+
+.wish {
+  margin: 0;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.4rem, 5.5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 0 20px var(--gold);
+  opacity: 0;
+  animation: fade-in 0.8s 2.2s forwards;
+}
+
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+@keyframes intro-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+#intro-skip {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro {
+    display: none;
+  }
+}
+
+/* 19. Image backgrounds: intro art and moon background */
+body {
+  background-image:
+    linear-gradient(rgba(18, 23, 43, 0.85), rgba(18, 23, 43, 0.92)),
+    url("../assets/images/moon-bg.webp.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+#intro {
+  background:
+    linear-gradient(rgba(7, 10, 22, 0.55), rgba(7, 10, 22, 0.85)),
+    url("../assets/images/intro-art.webp.webp") center / cover no-repeat #070a16;
+}

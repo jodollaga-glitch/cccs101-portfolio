@@ -1,58 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CCCS 101 web e-portfolio of John Re T. Dollaga">
-    <title>Contact | CCCS 101 Student Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | CCCS 101 Student Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
-        <div class="logo"><a href="index.html">CCCS 101 Portfolio</a></div>
-        <nav class="main-nav" aria-label="Main Navigation">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="domains.html">Domains</a></li>
-                <li><a href="reflections.html">Reflections</a></li>
-                <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
-            </ul>
-        </nav>
-        <div class="els" role="group" aria-label="Choose an element theme"><button type="button" data-el="anemo" style="--c:#5fd4b3" aria-label="Anemo theme" aria-pressed="false"></button><button type="button" data-el="geo" style="--c:#e0b24f" aria-label="Geo theme" aria-pressed="false"></button><button type="button" data-el="electro" style="--c:#b07cf0" aria-label="Electro theme" aria-pressed="false"></button><button type="button" data-el="dendro" style="--c:#9bd24a" aria-label="Dendro theme" aria-pressed="false"></button><button type="button" data-el="hydro" style="--c:#4aa8f0" aria-label="Hydro theme" aria-pressed="false"></button><button type="button" data-el="pyro" style="--c:#f0663a" aria-label="Pyro theme" aria-pressed="false"></button><button type="button" data-el="cryo" style="--c:#9fe3f0" aria-label="Cryo theme" aria-pressed="false"></button></div>
-    </header>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <main id="main-content" class="container">
-        <h1>Contact</h1>
-        <p class="page-intro">Send me a message about my portfolio.</p>
-        <form class="contact-form" action="#" method="post">
-            <div class="field">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" autocomplete="name" required>
-            </div>
-            <div class="field">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" autocomplete="email" required>
-            </div>
-            <div class="field">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
-            </div>
-            <button type="submit" class="button">Send message</button>
-        </form>
-        <p class="note">This form is a demonstration and does not send email.</p>
-    </main>
+  <header class="site-header">
+    <div class="logo"><a href="index.html">CCCS 101 Portfolio</a></div>
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
+        <li><a href="reflections.html">Reflections</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 John Re T. Dollaga | Camarines Sur Polytechnic Colleges</p>
-        <p>Built with semantic HTML5 and CSS.</p>
-        <p>Genshin Impact is &copy; HoYoverse. Fan-made, non-commercial school project; no game art is used.</p>
-    </footer>
-    <script src="assets/js/main.js"></script>
+  <main id="main" class="container">
+    <h1>Contact</h1>
+    <p class="page-intro">Send me a message through the form, or use the links below.</p>
+
+    <form action="#" method="post" class="contact-form">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="button">Send Message</button>
+    </form>
+
+    <section aria-labelledby="links-title">
+      <h2 id="links-title">Other Links</h2>
+      <ul>
+        <li><a href="https://github.com/jodollaga-glitch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/jodollaga-glitch/cccs101-portfolio" target="_blank" rel="noopener noreferrer">This portfolio's repository</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 John Re T. Dollaga, BSCS 1-B</p>
+  </footer>
+
 </body>
 </html>
