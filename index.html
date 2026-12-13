@@ -3,58 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CCCS 101 web e-portfolio of John Re T. Dollaga">
     <title>Home | CCCS 101 Student Portfolio</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="intro" aria-hidden="true"><span class="meteor"></span><span class="burst"></span><svg class="hero-fig" viewBox="0 0 300 330" aria-hidden="true"><circle cx="225" cy="80" r="52" fill="#e0b24f" opacity=".12"/><circle cx="225" cy="80" r="40" fill="#f3ead2"/>
+<g fill="#f3ead2"><circle cx="40" cy="40" r="1.5"/><circle cx="90" cy="90" r="1"/><circle cx="130" cy="30" r="1.5"/><circle cx="270" cy="150" r="1"/><circle cx="60" cy="160" r="1"/></g>
+<path d="M0 330V282Q60 262 112 272L190 268Q250 258 300 282V330Z" fill="#0a0e1c"/>
+<g fill="#0a0e1c" stroke="#e0b24f" stroke-opacity=".6" stroke-width=".8"><path class="cape" d="M140 190Q108 212 86 258Q120 242 142 238Z"/><path class="scarf" d="M142 182Q108 172 76 196Q110 190 142 192Z"/>
+<path d="M140 272L144 220H156L160 272Z"/><path d="M138 222L142 178Q150 172 158 178L162 222Z"/><circle cx="150" cy="164" r="11"/><path d="M158 160Q176 158 184 172Q170 166 160 168Z"/></g>
+<g stroke="#e0b24f" stroke-linecap="round" fill="none"><path d="M158 186L176 156" stroke="#0a0e1c" stroke-width="7"/><path d="M176 156L192 62" stroke-width="3.5"/><path d="M168 160L186 150" stroke-width="3"/></g>
+<path class="glint" d="M192 50L195 60L205 62L195 64L192 74L189 64L179 62L189 60Z" fill="#fff"/>
+<g fill="#e0b24f"><circle class="sp" cx="110" cy="260" r="2" style="animation-delay:.2s"/><circle class="sp" cx="175" cy="255" r="2.5" style="animation-delay:1s"/><circle class="sp" cx="215" cy="262" r="2" style="animation-delay:1.7s"/><circle class="sp" cx="70" cy="268" r="1.5" style="animation-delay:2.2s"/></g></svg><p class="wish">Welcome po!! Sana pumasa!</p><button id="skip" type="button" aria-label="Skip intro">&#10005;</button></div>
+
     <header class="site-header">
-        <div class="logo">
-            <a href="index.html">CCCS 101 Portfolio</a>
-        </div>
+        <div class="logo"><a href="index.html">CCCS 101 Portfolio</a></div>
         <nav class="main-nav" aria-label="Main Navigation">
             <ul class="nav-links">
                 <li><a href="index.html" class="active" aria-current="page">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="projects.html">Projects</a></li>
+                <li><a href="domains.html">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
+        <div class="els" role="group" aria-label="Choose an element theme"><button type="button" data-el="anemo" style="--c:#5fd4b3" aria-label="Anemo theme" aria-pressed="false"></button><button type="button" data-el="geo" style="--c:#e0b24f" aria-label="Geo theme" aria-pressed="false"></button><button type="button" data-el="electro" style="--c:#b07cf0" aria-label="Electro theme" aria-pressed="false"></button><button type="button" data-el="dendro" style="--c:#9bd24a" aria-label="Dendro theme" aria-pressed="false"></button><button type="button" data-el="hydro" style="--c:#4aa8f0" aria-label="Hydro theme" aria-pressed="false"></button><button type="button" data-el="pyro" style="--c:#f0663a" aria-label="Pyro theme" aria-pressed="false"></button><button type="button" data-el="cryo" style="--c:#9fe3f0" aria-label="Cryo theme" aria-pressed="false"></button></div>
     </header>
 
-    <main class="container">
-        <section class="hero-section">
-            <h1>Welcome to My Computing Portfolio</h1>
-            <p class="subtitle">Bachelor of Science in Computer Science | Camarines Sur Polytechnic Colleges</p>
-            <p>This web artifact demonstrates applied competencies in semantic HTML5 markup, accessible media embedding, and responsive CSS Flexbox layouts developed during CCCS 101.</p>
+    <main id="main-content" class="container">
+        <section id="hero-section" class="hero">
+            <h1>John Re T. Dollaga</h1>
+            <p class="page-intro">BSCS 1-B | Camarines Sur Polytechnic Colleges | College of Computer Studies</p>
+            <p>This e-portfolio shows my work in CCCS 101: Introduction to Computing, with evidence, context, and reflection for each activity.</p>
+            <p><a class="button" href="projects.html">View my projects</a></p>
         </section>
 
-        <section class="featured-areas">
-            <h2 class="section-title">Featured Learning Areas</h2>
+        <section id="featured-areas">
+            <h2>Featured Learning Areas</h2>
             <div class="cards-grid">
                 <article class="card">
                     <h3>Computational Thinking</h3>
-                    <p>Decomposing real-world problems into structured pseudocode algorithms and standard ISO flowchart diagrams.</p>
-                    <a href="projects.html#computational-thinking" class="btn">Explore Artifacts &rarr;</a>
+                    <p>Flowcharts and pseudocode for a water bill, Latin honors, and a flood alert system.</p>
+                    <p><a href="projects.html#computational-thinking">See the artifacts</a></p>
                 </article>
-
                 <article class="card">
-                    <h3>Computer Systems &amp; CLI</h3>
-                    <p>Exploring von Neumann hardware architecture, binary/hex data representation, and Linux terminal file management.</p>
-                    <a href="projects.html#systems-cli" class="btn">Explore Artifacts &rarr;</a>
+                    <h3>Computing in Other Fields</h3>
+                    <p>How computing is applied in other fields, one emerging technology, and a local need.</p>
+                    <p><a href="domains.html#applied-fields">See the domains</a></p>
                 </article>
-
                 <article class="card">
-                    <h3>Networks &amp; Security</h3>
-                    <p>Analyzing TCP/IP protocol suites, client-server DNS resolution paths, malware taxonomies, and the CIA security triad.</p>
-                    <a href="projects.html#networking-security" class="btn">Explore Artifacts &rarr;</a>
+                    <h3>Reflections</h3>
+                    <p>Ethical digital citizenship and my growth as a computing student.</p>
+                    <p><a href="reflections.html#growth">Read my reflections</a></p>
                 </article>
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
-        <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
+        <p>&copy; 2026 John Re T. Dollaga | Camarines Sur Polytechnic Colleges</p>
+        <p>Built with semantic HTML5 and CSS.</p>
+        <p>Genshin Impact is &copy; HoYoverse. Fan-made, non-commercial school project; no game art is used.</p>
     </footer>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>
